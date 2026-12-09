@@ -1,5 +1,7 @@
 # SQLMentor AI
 
+Live: https://sqlmentor-ai.vercel.app
+
 An AI companion that teaches SQL by doing. You say what you want in plain language ("Teach me LEFT JOIN", "Give me 20 medium join questions", "Interview me", "Help me revise my weak concepts") and the companion responds with the right interactive component: a live demo, a SQL workspace, a quick check, a step-by-step walkthrough or a timed mock interview.
 
 ## What makes it different from a SQL course
