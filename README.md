@@ -55,4 +55,4 @@ Commands: `npm run dev` · `npm run build` · `npm run typecheck` · `npm test` 
 - Voice input and read-aloud, if used, rely on your browser's speech service.
 
 ## Licences
-See `THIRD_PARTY_NOTICES.md` and `licences/`.
+SQLMentor AI is released under the MIT License (see `LICENSE`). Third-party components keep their own licences: see `THIRD_PARTY_NOTICES.md` and `licences/`.
