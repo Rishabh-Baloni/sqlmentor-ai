@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "allowJs": false, "strict": true, "skipLibCheck": true,
+    "moduleResolution": "Bundler", "module": "ESNext", "target": "ESNext",
+    "lib": ["ES2021", "dom"], "forceConsistentCasingInFileNames": true, "noEmit": true, "isolatedModules": true
+  },
+  "include": ["./**/*"], "exclude": ["./_generated"]
+}

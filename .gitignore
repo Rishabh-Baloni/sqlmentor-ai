@@ -1,0 +1,25 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+convex/_generated
+.vercel
+test-results
+playwright-report
+
+# internal working notes (not part of the public project)
+CLAUDE.md
+AGENTS.md
+docs/
+scripts/port-old.mts
+
+# local probes and one-off scripts
+scripts/groq-*.mts
+scripts/live-*.mts
+scripts/pattern-check.mts
+scripts/pool-stats.mts
+scripts/tok-breakdown.mts
+.deepeval

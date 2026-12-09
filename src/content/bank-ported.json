@@ -1,0 +1,1325 @@
+{
+ "exercises": [
+  {
+   "id": "port-filter-basic",
+   "title": "Older cats",
+   "prompt": "List the names of pets that are cats and older than 3.",
+   "difficulty": "easy",
+   "area": "filtering",
+   "role": "independent",
+   "concepts": [
+    "comparison",
+    "logic"
+   ],
+   "hints": [],
+   "explanation": "Both conditions must hold, and \"older than\" excludes the number itself.",
+   "rules": [
+    "Return the name only.",
+    "Row order does not matter."
+   ],
+   "tables": [
+    {
+     "name": "pets",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "name",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "kind",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "age",
+       "type": "INTEGER",
+       "notNull": true
+      }
+     ]
+    }
+   ],
+   "columns": [
+    "name"
+   ],
+   "compare": {
+    "orderBy": null,
+    "requireColumnNames": false,
+    "tolerance": 1e-9
+   },
+   "reference": "SELECT name FROM pets WHERE kind = 'cat' AND age > 3",
+   "alternatives": [],
+   "source": "bank",
+   "verified": true,
+   "datasets": [
+    {
+     "id": "sample",
+     "label": "the sample data",
+     "tags": [
+      "basic"
+     ],
+     "data": {
+      "pets": [
+       [
+        1,
+        "Miso",
+        "cat",
+        5
+       ],
+       [
+        2,
+        "Rex",
+        "dog",
+        7
+       ],
+       [
+        3,
+        "Pip",
+        "cat",
+        2
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Miso"
+      ]
+     ]
+    },
+    {
+     "id": "case-1",
+     "label": "an age of exactly 3",
+     "tags": [
+      "boundary"
+     ],
+     "data": {
+      "pets": [
+       [
+        1,
+        "A",
+        "cat",
+        3
+       ],
+       [
+        2,
+        "B",
+        "cat",
+        4
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "B"
+      ]
+     ]
+    },
+    {
+     "id": "case-2",
+     "label": "old animals of other kinds",
+     "tags": [
+      "logic"
+     ],
+     "data": {
+      "pets": [
+       [
+        1,
+        "C",
+        "dog",
+        9
+       ],
+       [
+        2,
+        "D",
+        "cat",
+        1
+       ],
+       [
+        3,
+        "E",
+        "cat",
+        8
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "E"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "port-filter-null",
+   "title": "Open jobs without an owner",
+   "prompt": "A job is open while it has no closing date. List the titles of open jobs that also have no owner recorded.",
+   "difficulty": "medium",
+   "area": "filtering",
+   "role": "independent",
+   "concepts": [
+    "nulls",
+    "logic"
+   ],
+   "hints": [],
+   "explanation": "Missing values are tested with IS NULL.",
+   "rules": [
+    "Missing values are stored as NULL.",
+    "Row order does not matter."
+   ],
+   "tables": [
+    {
+     "name": "jobs",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "title",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "closed_on",
+       "type": "TEXT"
+      },
+      {
+       "name": "owner",
+       "type": "TEXT"
+      }
+     ]
+    }
+   ],
+   "columns": [
+    "title"
+   ],
+   "compare": {
+    "orderBy": null,
+    "requireColumnNames": false,
+    "tolerance": 1e-9
+   },
+   "reference": "SELECT title FROM jobs WHERE closed_on IS NULL AND owner IS NULL",
+   "alternatives": [],
+   "source": "bank",
+   "verified": true,
+   "datasets": [
+    {
+     "id": "sample",
+     "label": "the sample data",
+     "tags": [
+      "basic"
+     ],
+     "data": {
+      "jobs": [
+       [
+        1,
+        "Paint",
+        null,
+        null
+       ],
+       [
+        2,
+        "Sweep",
+        null,
+        "Kai"
+       ],
+       [
+        3,
+        "Fix",
+        "2025-01-02",
+        null
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Paint"
+      ]
+     ]
+    },
+    {
+     "id": "case-1",
+     "label": "an empty owner text",
+     "tags": [
+      "nulls"
+     ],
+     "data": {
+      "jobs": [
+       [
+        1,
+        "Oil",
+        null,
+        ""
+       ],
+       [
+        2,
+        "Saw",
+        null,
+        null
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Saw"
+      ]
+     ]
+    },
+    {
+     "id": "case-2",
+     "label": "nothing qualifies",
+     "tags": [
+      "empty"
+     ],
+     "data": {
+      "jobs": [
+       [
+        1,
+        "Mow",
+        "2025-03-03",
+        "Lee"
+       ]
+      ]
+     },
+     "expected": []
+    }
+   ]
+  },
+  {
+   "id": "port-filter-order",
+   "title": "Recent comedies and dramas",
+   "prompt": "List the titles of comedies and dramas released after 2010, newest first.",
+   "difficulty": "hard",
+   "area": "filtering",
+   "role": "independent",
+   "concepts": [
+    "precedence",
+    "logic",
+    "sorting"
+   ],
+   "hints": [],
+   "explanation": "The year rule must apply to both genres; ORDER BY year DESC puts the newest first.",
+   "rules": [
+    "Return the title only.",
+    "Films from the same year are listed alphabetically."
+   ],
+   "tables": [
+    {
+     "name": "films",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "title",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "genre",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "year",
+       "type": "INTEGER",
+       "notNull": true
+      }
+     ]
+    }
+   ],
+   "columns": [
+    "title"
+   ],
+   "compare": {
+    "orderBy": [
+     0
+    ],
+    "requireColumnNames": false,
+    "tolerance": 1e-9
+   },
+   "reference": "SELECT title FROM films WHERE (genre = 'comedy' OR genre = 'drama') AND year > 2010 ORDER BY year DESC, title",
+   "alternatives": [],
+   "source": "bank",
+   "verified": true,
+   "datasets": [
+    {
+     "id": "sample",
+     "label": "the sample data",
+     "tags": [
+      "basic"
+     ],
+     "data": {
+      "films": [
+       [
+        1,
+        "Ash",
+        "drama",
+        2012
+       ],
+       [
+        2,
+        "Bay",
+        "comedy",
+        2020
+       ],
+       [
+        3,
+        "Cod",
+        "horror",
+        2021
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Bay"
+      ],
+      [
+       "Ash"
+      ]
+     ]
+    },
+    {
+     "id": "case-1",
+     "label": "old films of both genres",
+     "tags": [
+      "logic"
+     ],
+     "data": {
+      "films": [
+       [
+        1,
+        "Dew",
+        "comedy",
+        1999
+       ],
+       [
+        2,
+        "Elk",
+        "drama",
+        2001
+       ],
+       [
+        3,
+        "Fig",
+        "drama",
+        2015
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Fig"
+      ]
+     ]
+    },
+    {
+     "id": "case-2",
+     "label": "two films from one year",
+     "tags": [
+      "ties"
+     ],
+     "data": {
+      "films": [
+       [
+        1,
+        "Hat",
+        "drama",
+        2019
+       ],
+       [
+        2,
+        "Gum",
+        "comedy",
+        2019
+       ],
+       [
+        3,
+        "Ivy",
+        "drama",
+        2022
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Ivy"
+      ],
+      [
+       "Gum"
+      ],
+      [
+       "Hat"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "port-agg-group",
+   "title": "Takings per shop",
+   "prompt": "Report each shop with the total of its sale amounts.",
+   "difficulty": "medium",
+   "area": "aggregation",
+   "role": "independent",
+   "concepts": [
+    "grouping",
+    "aggregates"
+   ],
+   "hints": [],
+   "explanation": "GROUP BY gives one row per shop and SUM adds within it.",
+   "rules": [
+    "Return shop, then total.",
+    "Row order does not matter."
+   ],
+   "tables": [
+    {
+     "name": "sales",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "shop",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "amount",
+       "type": "INTEGER",
+       "notNull": true
+      }
+     ]
+    }
+   ],
+   "columns": [
+    "shop",
+    "total"
+   ],
+   "compare": {
+    "orderBy": null,
+    "requireColumnNames": false,
+    "tolerance": 1e-9
+   },
+   "reference": "SELECT shop, SUM(amount) FROM sales GROUP BY shop",
+   "alternatives": [],
+   "source": "bank",
+   "verified": true,
+   "datasets": [
+    {
+     "id": "sample",
+     "label": "the sample data",
+     "tags": [
+      "basic"
+     ],
+     "data": {
+      "sales": [
+       [
+        1,
+        "Pier",
+        10
+       ],
+       [
+        2,
+        "Pier",
+        15
+       ],
+       [
+        3,
+        "Hill",
+        7
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Pier",
+       25
+      ],
+      [
+       "Hill",
+       7
+      ]
+     ]
+    },
+    {
+     "id": "case-1",
+     "label": "equal amounts",
+     "tags": [
+      "duplicates"
+     ],
+     "data": {
+      "sales": [
+       [
+        1,
+        "Dock",
+        4
+       ],
+       [
+        2,
+        "Dock",
+        4
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Dock",
+       8
+      ]
+     ]
+    },
+    {
+     "id": "case-2",
+     "label": "one sale per shop",
+     "tags": [
+      "boundary"
+     ],
+     "data": {
+      "sales": [
+       [
+        1,
+        "A",
+        1
+       ],
+       [
+        2,
+        "B",
+        2
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "A",
+       1
+      ],
+      [
+       "B",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "port-agg-having",
+   "title": "Courses with enough payers",
+   "prompt": "List courses that have at least two paid enrolments (paid = 1), with that number.",
+   "difficulty": "hard",
+   "area": "aggregation",
+   "role": "independent",
+   "concepts": [
+    "having",
+    "grouping",
+    "counting"
+   ],
+   "hints": [],
+   "explanation": "WHERE keeps paid rows; HAVING keeps courses with at least two of them.",
+   "rules": [
+    "Return course, then number of paid enrolments.",
+    "Row order does not matter."
+   ],
+   "tables": [
+    {
+     "name": "enrolments",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "course",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "paid",
+       "type": "INTEGER",
+       "notNull": true
+      }
+     ]
+    }
+   ],
+   "columns": [
+    "course",
+    "paid_count"
+   ],
+   "compare": {
+    "orderBy": null,
+    "requireColumnNames": false,
+    "tolerance": 1e-9
+   },
+   "reference": "SELECT course, COUNT(*) FROM enrolments WHERE paid = 1 GROUP BY course HAVING COUNT(*) >= 2",
+   "alternatives": [],
+   "source": "bank",
+   "verified": true,
+   "datasets": [
+    {
+     "id": "sample",
+     "label": "the sample data",
+     "tags": [
+      "basic"
+     ],
+     "data": {
+      "enrolments": [
+       [
+        1,
+        "Art",
+        1
+       ],
+       [
+        2,
+        "Art",
+        1
+       ],
+       [
+        3,
+        "Art",
+        0
+       ],
+       [
+        4,
+        "Bio",
+        1
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Art",
+       2
+      ]
+     ]
+    },
+    {
+     "id": "case-1",
+     "label": "unpaid enrolments only",
+     "tags": [
+      "filtering"
+     ],
+     "data": {
+      "enrolments": [
+       [
+        1,
+        "Geo",
+        0
+       ],
+       [
+        2,
+        "Geo",
+        0
+       ],
+       [
+        3,
+        "Law",
+        1
+       ],
+       [
+        4,
+        "Law",
+        1
+       ],
+       [
+        5,
+        "Law",
+        1
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Law",
+       3
+      ]
+     ]
+    },
+    {
+     "id": "case-2",
+     "label": "one paid and many unpaid",
+     "tags": [
+      "boundary"
+     ],
+     "data": {
+      "enrolments": [
+       [
+        1,
+        "Mus",
+        1
+       ],
+       [
+        2,
+        "Mus",
+        0
+       ],
+       [
+        3,
+        "Mus",
+        0
+       ],
+       [
+        4,
+        "Pe",
+        1
+       ],
+       [
+        5,
+        "Pe",
+        1
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Pe",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "port-join-inner",
+   "title": "People and their cities",
+   "prompt": "List each person who has a city, with the city name.",
+   "difficulty": "easy",
+   "area": "joins",
+   "role": "independent",
+   "concepts": [
+    "inner",
+    "keys"
+   ],
+   "hints": [],
+   "explanation": "Match the foreign key people.city_id to cities.id.",
+   "rules": [
+    "Return name, then city.",
+    "Row order does not matter."
+   ],
+   "tables": [
+    {
+     "name": "cities",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "city",
+       "type": "TEXT",
+       "notNull": true
+      }
+     ]
+    },
+    {
+     "name": "people",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "name",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "city_id",
+       "type": "INTEGER"
+      }
+     ]
+    }
+   ],
+   "columns": [
+    "name",
+    "city"
+   ],
+   "compare": {
+    "orderBy": null,
+    "requireColumnNames": false,
+    "tolerance": 1e-9
+   },
+   "reference": "SELECT p.name, c.city FROM people p JOIN cities c ON c.id = p.city_id",
+   "alternatives": [],
+   "source": "bank",
+   "verified": true,
+   "datasets": [
+    {
+     "id": "sample",
+     "label": "the sample data",
+     "tags": [
+      "basic"
+     ],
+     "data": {
+      "cities": [
+       [
+        1,
+        "Oslo"
+       ],
+       [
+        2,
+        "Lima"
+       ]
+      ],
+      "people": [
+       [
+        1,
+        "Ada",
+        2
+       ],
+       [
+        2,
+        "Bo",
+        1
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Ada",
+       "Lima"
+      ],
+      [
+       "Bo",
+       "Oslo"
+      ]
+     ]
+    },
+    {
+     "id": "case-1",
+     "label": "a person without a city",
+     "tags": [
+      "unmatched_rows"
+     ],
+     "data": {
+      "cities": [
+       [
+        7,
+        "Pune"
+       ]
+      ],
+      "people": [
+       [
+        1,
+        "Cai",
+        7
+       ],
+       [
+        2,
+        "Dee",
+        null
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Cai",
+       "Pune"
+      ]
+     ]
+    },
+    {
+     "id": "case-2",
+     "label": "a city with several people",
+     "tags": [
+      "one_to_many"
+     ],
+     "data": {
+      "cities": [
+       [
+        3,
+        "Kyiv"
+       ],
+       [
+        1,
+        "Bern"
+       ]
+      ],
+      "people": [
+       [
+        1,
+        "Eli",
+        3
+       ],
+       [
+        2,
+        "Fay",
+        3
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Eli",
+       "Kyiv"
+      ],
+      [
+       "Fay",
+       "Kyiv"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "port-join-left",
+   "title": "Residents per city",
+   "prompt": "Report every city with the number of people living in it, including cities with nobody.",
+   "difficulty": "medium",
+   "area": "joins",
+   "role": "independent",
+   "concepts": [
+    "outer"
+   ],
+   "hints": [],
+   "explanation": "LEFT JOIN keeps every city, and counting a people column gives 0 where nobody matched.",
+   "rules": [
+    "Return city, then number of people.",
+    "Row order does not matter."
+   ],
+   "tables": [
+    {
+     "name": "cities",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "city",
+       "type": "TEXT",
+       "notNull": true
+      }
+     ]
+    },
+    {
+     "name": "people",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "name",
+       "type": "TEXT",
+       "notNull": true
+      },
+      {
+       "name": "city_id",
+       "type": "INTEGER"
+      }
+     ]
+    }
+   ],
+   "columns": [
+    "city",
+    "residents"
+   ],
+   "compare": {
+    "orderBy": null,
+    "requireColumnNames": false,
+    "tolerance": 1e-9
+   },
+   "reference": "SELECT c.city, COUNT(p.id) FROM cities c LEFT JOIN people p ON p.city_id = c.id GROUP BY c.id, c.city",
+   "alternatives": [],
+   "source": "bank",
+   "verified": true,
+   "datasets": [
+    {
+     "id": "sample",
+     "label": "the sample data",
+     "tags": [
+      "basic",
+      "unmatched_rows"
+     ],
+     "data": {
+      "cities": [
+       [
+        1,
+        "Oslo"
+       ],
+       [
+        2,
+        "Lima"
+       ]
+      ],
+      "people": [
+       [
+        1,
+        "Ada",
+        1
+       ],
+       [
+        2,
+        "Bo",
+        1
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Oslo",
+       2
+      ],
+      [
+       "Lima",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "case-1",
+     "label": "nobody anywhere",
+     "tags": [
+      "empty"
+     ],
+     "data": {
+      "cities": [
+       [
+        1,
+        "Pune"
+       ]
+      ],
+      "people": []
+     },
+     "expected": [
+      [
+       "Pune",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "case-2",
+     "label": "a person without a city",
+     "tags": [
+      "nulls"
+     ],
+     "data": {
+      "cities": [
+       [
+        1,
+        "Kyiv"
+       ]
+      ],
+      "people": [
+       [
+        1,
+        "Eli",
+        1
+       ],
+       [
+        2,
+        "Fay",
+        null
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "Kyiv",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "port-join-on",
+   "title": "Red items per shelf",
+   "prompt": "Report every shelf with the number of 'red' items on it.",
+   "difficulty": "hard",
+   "area": "joins",
+   "role": "independent",
+   "concepts": [
+    "onwhere",
+    "outer"
+   ],
+   "hints": [],
+   "explanation": "The colour test belongs in ON so that shelves without red items remain.",
+   "rules": [
+    "Return shelf, then number of red items.",
+    "Shelves with none show 0.",
+    "Row order does not matter."
+   ],
+   "tables": [
+    {
+     "name": "shelves",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "shelf",
+       "type": "TEXT",
+       "notNull": true
+      }
+     ]
+    },
+    {
+     "name": "items",
+     "columns": [
+      {
+       "name": "id",
+       "type": "INTEGER",
+       "primaryKey": true
+      },
+      {
+       "name": "shelf_id",
+       "type": "INTEGER",
+       "notNull": true
+      },
+      {
+       "name": "colour",
+       "type": "TEXT",
+       "notNull": true
+      }
+     ]
+    }
+   ],
+   "columns": [
+    "shelf",
+    "red_items"
+   ],
+   "compare": {
+    "orderBy": null,
+    "requireColumnNames": false,
+    "tolerance": 1e-9
+   },
+   "reference": "SELECT s.shelf, COUNT(i.id) FROM shelves s LEFT JOIN items i ON i.shelf_id = s.id AND i.colour = 'red' GROUP BY s.id, s.shelf",
+   "alternatives": [],
+   "source": "bank",
+   "verified": true,
+   "datasets": [
+    {
+     "id": "sample",
+     "label": "the sample data",
+     "tags": [
+      "basic"
+     ],
+     "data": {
+      "shelves": [
+       [
+        1,
+        "top"
+       ],
+       [
+        2,
+        "low"
+       ]
+      ],
+      "items": [
+       [
+        1,
+        1,
+        "red"
+       ],
+       [
+        2,
+        2,
+        "blue"
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "top",
+       1
+      ],
+      [
+       "low",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "case-1",
+     "label": "an empty shelf",
+     "tags": [
+      "unmatched_rows"
+     ],
+     "data": {
+      "shelves": [
+       [
+        1,
+        "a"
+       ],
+       [
+        2,
+        "b"
+       ]
+      ],
+      "items": [
+       [
+        1,
+        1,
+        "red"
+       ],
+       [
+        2,
+        1,
+        "red"
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "a",
+       2
+      ],
+      [
+       "b",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "case-2",
+     "label": "no red items at all",
+     "tags": [
+      "zero"
+     ],
+     "data": {
+      "shelves": [
+       [
+        1,
+        "c"
+       ]
+      ],
+      "items": [
+       [
+        1,
+        1,
+        "blue"
+       ]
+      ]
+     },
+     "expected": [
+      [
+       "c",
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{ "interview": [
+ "x-recent-books","x-distinct-genres","x-books-per-genre","x-cheap-drinks","x-items-per-category","x-missing-email","x-first-name","x-high-scores","x-scores-recorded","x-repeat-emails","x-unique-emails","x-signups-per-month","x-first-last-login","x-average-rating","x-home-result","x-big-wins","x-low-stock-known","x-mail-domains","x-no-phone-listed","x-days-to-close","x-still-open-by-agent","x-sensors-with-gaps",
+ "x-running-fare","x-longest-ride-per-driver","x-above-own-average-fare","x-repeat-paid-customers","x-no-recent-order","x-first-order","x-same-day-orders","x-no-stock-rows","x-total-stock","x-age-on-date","x-share-a-birthday","x-duplicate-reports","x-slower-than-agent-average","x-second-highest-pay","x-beat-the-team-average","x-latest-known-reading",
+ "x-month-over-month","x-top-spender-per-city","x-double-booked-rooms","x-org-depth","x-longest-run","x-league-table"
+] }
